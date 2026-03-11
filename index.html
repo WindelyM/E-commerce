@@ -1,12 +1,214 @@
 <!DOCTYPE html>
-<html lang="es">
+<html lang="es" data-theme="light">
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>E-commerce - En construcción</title>
+    <title>Lumina Jewelry | Elegancia Pastel</title>
+    <link rel="stylesheet" href="index.css">
+    <link rel="icon" type="image/png" href="favicon.png">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <script src="https://unpkg.com/lucide@latest"></script>
 </head>
 <body>
-    <h1>E-commerce</h1>
-    <p>Sitio en construcción.</p>
+    <header>
+        <nav>
+            <a href="#" class="logo-container">
+                <img src="logo.png" alt="Logo" class="logo-icon" id="header-logo">
+                <span>Lumina</span>
+            </a>
+            
+            <div class="nav-links">
+                <a href="#inicio">Inicio</a>
+                <a href="#categorias">Colecciones</a>
+                <a href="#ofertas">Ofertas</a>
+            </div>
+
+            <div class="nav-actions">
+                <div class="search-bar" style="position: relative;">
+                    <input type="text" placeholder="Buscar joyas..." style="padding: 8px 15px; border-radius: 20px; border: 1px solid var(--border); background: var(--bg-secondary); color: var(--text-primary);">
+                </div>
+                <button class="btn-icon" id="theme-toggle" title="Cambiar tema">
+                    <i data-lucide="moon"></i>
+                </button>
+                <button class="btn-icon">
+                    <i data-lucide="shopping-cart"></i>
+                    <span class="cart-count">0</span>
+                </button>
+                <button class="btn-icon" onclick="openLogin()">
+                    <i data-lucide="user"></i>
+                    <span>Login</span>
+                </button>
+            </div>
+        </nav>
+    </header>
+
+    <main>
+        <section class="hero" id="inicio">
+            <div class="hero-content">
+                <h1>Brillo que cuenta tu historia</h1>
+                <p>Colecciones exclusivas en tonos pastel y diseños artesanales.</p>
+                <a href="#productos" class="btn-primary">Explorar Tienda</a>
+            </div>
+        </section>
+
+        <section class="categories" id="categorias">
+            <h2 class="section-title">Colecciones Populares</h2>
+            <div class="category-grid">
+                <div class="category-card" onclick="filterProducts('anillos')">
+                    <i data-lucide="circle-dot" style="margin-bottom: 10px; color: var(--accent);"></i>
+                    <h3>Anillos</h3>
+                </div>
+                <div class="category-card" onclick="filterProducts('collares')">
+                    <i data-lucide="layers" style="margin-bottom: 10px; color: var(--accent);"></i>
+                    <h3>Collares</h3>
+                </div>
+                <div class="category-card" onclick="filterProducts('pendientes')">
+                    <i data-lucide="gem" style="margin-bottom: 10px; color: var(--accent);"></i>
+                    <h3>Pendientes</h3>
+                </div>
+                <div class="category-card" onclick="filterProducts('pulseras')">
+                    <i data-lucide="sparkles" style="margin-bottom: 10px; color: var(--accent);"></i>
+                    <h3>Pulseras</h3>
+                </div>
+            </div>
+        </section>
+
+        <section class="products" id="productos">
+            <h2 class="section-title">Joyas Destacadas</h2>
+            <div class="product-grid" id="product-container">
+                <!-- Products will be injected here -->
+            </div>
+        </section>
+    </main>
+
+    <!-- Product Detail Modal -->
+    <div id="product-modal" class="modal">
+        <div class="modal-content">
+            <span class="close-modal" onclick="closeModal()">&times;</span>
+            <div id="modal-body" style="display: flex; gap: 2rem; width: 100%;">
+                <!-- Dynamic content -->
+            </div>
+        </div>
+    </div>
+
+    <!-- Login Modal -->
+    <div id="login-modal" class="modal">
+        <div class="modal-content" style="max-width: 400px; flex-direction: column;">
+            <span class="close-modal" onclick="closeLogin()">&times;</span>
+            <h2 style="margin-bottom: 1.5rem; text-align: center;">Bienvenido</h2>
+            <form style="display: flex; flex-direction: column; gap: 1rem;">
+                <input type="email" placeholder="Correo electrónico" style="padding: 12px; border-radius: 10px; border: 1px solid var(--border); background: var(--bg-secondary); color: var(--text-primary);">
+                <input type="password" placeholder="Contraseña" style="padding: 12px; border-radius: 10px; border: 1px solid var(--border); background: var(--bg-secondary); color: var(--text-primary);">
+                <button type="button" class="btn-primary">Iniciar Sesión</button>
+            </form>
+            <p style="text-align: center; margin-top: 1rem; color: var(--text-secondary);">¿No tienes cuenta? <a href="#" style="color: var(--accent);">Regístrate</a></p>
+        </div>
+    </div>
+
+    <footer style="padding: 3rem; text-align: center; border-top: 1px solid var(--border); margin-top: 5rem; color: var(--text-secondary);">
+        <p>&copy; 2026 Lumina Jewelry Store. Todos los derechos reservados.</p>
+    </footer>
+
+    <script>
+        // Lucide Icons
+        lucide.createIcons();
+
+        // Theme Toggle
+        const themeToggle = document.getElementById('theme-toggle');
+        const html = document.documentElement;
+        
+        themeToggle.addEventListener('click', () => {
+            const currentTheme = html.getAttribute('data-theme');
+            const newTheme = currentTheme === 'light' ? 'dark' : 'light';
+            html.setAttribute('data-theme', newTheme);
+            themeToggle.innerHTML = newTheme === 'light' ? '<i data-lucide="moon"></i>' : '<i data-lucide="sun"></i>';
+            lucide.createIcons();
+        });
+
+        // Product Data
+        const products = [
+            { id: 1, name: 'Anillo Rosa Pastel', category: 'anillos', price: '45.00', image: 'https://images.unsplash.com/photo-1605100804763-247f67b3557e?auto=format&fit=crop&q=80&w=400', desc: 'Un elegante anillo de plata con una gema rosa pastel delicadamente tallada.' },
+            { id: 2, name: 'Collar de Perlas', category: 'collares', price: '120.00', image: 'https://images.unsplash.com/photo-1599643478518-a784e5dc4c8f?auto=format&fit=crop&q=80&w=400', desc: 'Collar clásico de perlas blancas con cierre de oro rosa.' },
+            { id: 3, name: 'Pendientes Flora', category: 'pendientes', price: '35.00', image: 'https://images.unsplash.com/photo-1535632063921-8fd3f8a4b73c?auto=format&fit=crop&q=80&w=400', desc: 'Pendientes con diseño floral minimalista en tonos dorados.' },
+            { id: 4, name: 'Pulsera Cuarzo', category: 'pulseras', price: '55.00', image: 'https://images.unsplash.com/photo-1611591437281-460bfbe1220a?auto=format&fit=crop&q=80&w=400', desc: 'Pulsera artesanal con cuentas de cuarzo rosa natural.' },
+            { id: 5, name: 'Reloj Rose Gold', category: 'accesorios', price: '150.00', image: 'https://images.unsplash.com/photo-1524805444758-089113d48a6d?auto=format&fit=crop&q=80&w=400', desc: 'Reloj sofisticado con acabados en oro rosa y correa blanca.' },
+            { id: 6, name: 'Anillo Diamante', category: 'anillos', price: '299.00', image: 'https://images.unsplash.com/photo-1544441893-675973e31985?auto=format&fit=crop&q=80&w=400', desc: 'Anillo de compromiso de alta gama con diamante central.' }
+        ];
+
+        function renderProducts(filter = 'all') {
+            const container = document.getElementById('product-container');
+            container.innerHTML = '';
+            
+            const filteredProducts = filter === 'all' ? products : products.filter(p => p.category === filter);
+
+            filteredProducts.forEach(product => {
+                const card = document.createElement('div');
+                card.className = 'product-card';
+                card.onclick = () => openModal(product);
+                card.innerHTML = `
+                    <div class="product-image">
+                        <img src="${product.image}" alt="${product.name}">
+                    </div>
+                    <div class="product-info">
+                        <span class="product-tag">${product.category}</span>
+                        <h3>${product.name}</h3>
+                        <p class="product-price">${product.price}€</p>
+                    </div>
+                `;
+                container.appendChild(card);
+            });
+        }
+
+        // Filter Logic
+        function filterProducts(category) {
+            renderProducts(category);
+        }
+
+        // Modal Logic
+        const modal = document.getElementById('product-modal');
+        function openModal(product) {
+            const modalBody = document.getElementById('modal-body');
+            modalBody.innerHTML = `
+                <div style="flex: 1;">
+                    <img src="${product.image}" style="width: 100%; border-radius: 20px;">
+                </div>
+                <div style="flex: 1; display: flex; flex-direction: column; justify-content: center;">
+                    <span class="product-tag">${product.category}</span>
+                    <h2 style="font-size: 2.5rem; margin-bottom: 1rem;">${product.name}</h2>
+                    <p style="color: var(--text-secondary); line-height: 1.6; margin-bottom: 2rem;">${product.desc}</p>
+                    <p class="product-price" style="font-size: 2rem; margin-bottom: 2rem;">${product.price}€</p>
+                    <button class="btn-primary" onclick="addToCart(${product.id})">Añadir al Carrito</button>
+                </div>
+            `;
+            modal.style.display = 'flex';
+        }
+
+        function closeModal() {
+            modal.style.display = 'none';
+        }
+
+        // Login Modal Logic
+        function openLogin() {
+            document.getElementById('login-modal').style.display = 'flex';
+        }
+        function closeLogin() {
+            document.getElementById('login-modal').style.display = 'none';
+        }
+
+        // Close on outside click
+        window.onclick = function(event) {
+            if (event.target == modal) closeModal();
+            if (event.target == document.getElementById('login-modal')) closeLogin();
+        }
+
+        function addToCart(id) {
+            const cartCount = document.querySelector('.cart-count');
+            cartCount.textContent = parseInt(cartCount.textContent) + 1;
+            closeModal();
+        }
+
+        // Initial Render
+        renderProducts();
+    </script>
 </body>
 </html>
