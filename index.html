@@ -3,32 +3,45 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Lumina Jewelry | Elegancia Pastel</title>
+    <title>Sakura Jewelry | Elegancia Pastel</title>
     <link rel="stylesheet" href="index.css">
     <link rel="icon" type="image/png" href="favicon.png">
-    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;700&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
     <script src="https://unpkg.com/lucide@latest"></script>
 </head>
 <body>
     <header>
         <nav>
             <a href="#" class="logo-container">
-                <img src="logo.png" alt="Logo" class="logo-icon" id="header-logo">
-                <span>Lumina</span>
+                <img src="logo.png" alt="Sakura Jewelry Logo" class="logo-icon" id="header-logo">
+                <div class="logo-text">
+                    <span class="brand-name">Sakura Jewelry</span>
+                    <span class="brand-tagline">Esencia Floral</span>
+                </div>
             </a>
             
-            <div class="nav-links">
-                <a href="#inicio">Inicio</a>
-                <a href="#categorias">Colecciones</a>
-                <a href="#ofertas">Ofertas</a>
+            <div class="search-section" style="flex: 1; max-width: 600px;">
+                <div class="search-bar">
+                    <input type="text" placeholder="Buscar collares, anillos, pulseras...">
+                </div>
             </div>
 
             <div class="nav-actions">
-                <div class="search-bar" style="position: relative;">
-                    <input type="text" placeholder="Buscar joyas..." style="padding: 8px 15px; border-radius: 20px; border: 1px solid var(--border); background: var(--bg-secondary); color: var(--text-primary);">
+                <div class="nav-links-right">
+                    <a href="#categorias">Colecciones</a>
+                    <a href="#ofertas">Ofertas</a>
                 </div>
-                <button class="btn-icon" id="theme-toggle" title="Cambiar tema">
-                    <i data-lucide="moon"></i>
+                <button class="theme-switcher-grid" id="theme-toggle" aria-label="Cambiar tema">
+                    <div class="sun" id="sun" aria-hidden="true"></div>
+                    <div class="moon-overlay" id="moon-overlay" aria-hidden="true"></div>
+                    <div class="cloud-ball" id="ball1" aria-hidden="true"></div>
+                    <div class="cloud-ball" id="ball2" aria-hidden="true"></div>
+                    <div class="cloud-ball" id="ball3" aria-hidden="true"></div>
+                    <div class="cloud-ball" id="ball4" aria-hidden="true"></div>
+                    <div class="star" id="star1" aria-hidden="true"></div>
+                    <div class="star" id="star2" aria-hidden="true"></div>
+                    <div class="star" id="star3" aria-hidden="true"></div>
+                    <div class="star" id="star4" aria-hidden="true"></div>
                 </button>
                 <button class="btn-icon">
                     <i data-lucide="shopping-cart"></i>
@@ -106,7 +119,7 @@
     </div>
 
     <footer style="padding: 3rem; text-align: center; border-top: 1px solid var(--border); margin-top: 5rem; color: var(--text-secondary);">
-        <p>&copy; 2026 Lumina Jewelry Store. Todos los derechos reservados.</p>
+        <p>&copy; 2026 Sakura Jewelry Store. Todos los derechos reservados.</p>
     </footer>
 
     <script>
@@ -121,8 +134,7 @@
             const currentTheme = html.getAttribute('data-theme');
             const newTheme = currentTheme === 'light' ? 'dark' : 'light';
             html.setAttribute('data-theme', newTheme);
-            themeToggle.innerHTML = newTheme === 'light' ? '<i data-lucide="moon"></i>' : '<i data-lucide="sun"></i>';
-            lucide.createIcons();
+            themeToggle.classList.toggle('night-theme', newTheme === 'dark');
         });
 
         // Product Data
